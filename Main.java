@@ -1,20 +1,32 @@
 public class Main {
+
+    public static boolean isBalancedExpression(String expr) {
+        MyStack<Character> stack = new MyStack<>();
+        for (char ch : expr.toCharArray()) {
+            if (ch == '(' || ch == '[' || ch == '{') {
+                stack.push(ch);
+            } else if (ch == ')' || ch == ']' || ch == '}') {
+                if (stack.isEmpty()) return false;
+                char top = stack.pop();
+                if ((ch == ')' && top != '(') ||
+                    (ch == ']' && top != '[') ||
+                    (ch == '}' && top != '{')) {
+                    return false;
+                }
+            }
+        }
+        return stack.isEmpty();
+    }
+
     public static void main(String[] args) {
-        MyArrayList<String> packets = new MyArrayList<>();
+        System.out.println("Valid logic formula? " + isBalancedExpression("((p -> q) && [r || s])"));
+        System.out.println("Valid logic formula? " + isBalancedExpression("((p -> q] && r)"));
 
-        System.out.println("=== Testing Dynamic Growth (2x Strategy) ===");
-        for (int i = 1; i <= 10; i++) {
-            packets.add("Packet-" + i);
-            System.out.printf("Added Packet-%d | Size: %d | Capacity: %d%n",
-                    i, packets.size(), packets.capacity());
-        }
-
-        System.out.println("\nCurrent List: " + packets);
-        System.out.println("\n=== Testing Removal & Auto-Shrinking ===");
-        while (packets.size() > 2) {
-            String removed = packets.remove(0);
-            System.out.printf("Removed %s | Size: %d | Capacity: %d%n",
-                    removed, packets.size(), packets.capacity());
-        }
+        MyQueue<String> routerBuffer = new MyQueue<>();
+        routerBuffer.enqueue("TCP-SYN");
+        routerBuffer.enqueue("TCP-ACK");
+        routerBuffer.enqueue("HTTP-GET");
+        System.out.println("\nProcessing packet: " + routerBuffer.dequeue());
+        System.out.println("Remaining buffer: " + routerBuffer);
     }
 }
