@@ -1,21 +1,21 @@
 public class Main {
-
     public static void main(String[] args) {
-        MyBinarySearchTree<Integer> balancedBst = new MyBinarySearchTree<>();
-        int[] values = {50, 30, 70, 20, 40, 60, 80};
-        for (int v : values) {
-            balancedBst.insert(v);
-        }
-        System.out.println("In-Order (Sorted): " + balancedBst.inOrderTraversal());
-        System.out.println("Balanced Tree Height (7 nodes): " + balancedBst.height());
-        System.out.println("Contains 40? " + balancedBst.contains(40));
+        String message = "ALGORITHMS AND CRYPTOGRAPHY IN NETWORK PROTOCOLS";
 
-        balancedBst.remove(50);
-        System.out.println("After removing root (50): " + balancedBst.inOrderTraversal());
-        MyBinarySearchTree<Integer> skewedBst = new MyBinarySearchTree<>();
-        for (int i = 1; i <= 7; i++) {
-            skewedBst.insert(i * 10);
-        }
-        System.out.println("Skewed Tree Height (7 nodes): " + skewedBst.height());
+        HuffmanCoding huffman = new HuffmanCoding();
+        huffman.build(message);
+
+        String encoded = huffman.encode(message);
+        String decoded = huffman.decode(encoded);
+
+        int originalBits = message.length() * 8;
+        int compressedBits = encoded.length();
+        double compressionRatio = (1.0 - (double) compressedBits / originalBits) * 100;
+
+        System.out.println("Huffman Code Table: " + huffman.getCodes());
+        System.out.println("\nOriginal Size: " + originalBits + " bits");
+        System.out.println("Compressed Size: " + compressedBits + " bits");
+        System.out.printf("Space Saved: %.2f%%%n", compressionRatio);
+        System.out.println("Decoded Matches Original? " + message.equals(decoded));
     }
 }
