@@ -1,32 +1,21 @@
 public class Main {
 
-    public static boolean isBalancedExpression(String expr) {
-        MyStack<Character> stack = new MyStack<>();
-        for (char ch : expr.toCharArray()) {
-            if (ch == '(' || ch == '[' || ch == '{') {
-                stack.push(ch);
-            } else if (ch == ')' || ch == ']' || ch == '}') {
-                if (stack.isEmpty()) return false;
-                char top = stack.pop();
-                if ((ch == ')' && top != '(') ||
-                    (ch == ']' && top != '[') ||
-                    (ch == '}' && top != '{')) {
-                    return false;
-                }
-            }
-        }
-        return stack.isEmpty();
-    }
-
     public static void main(String[] args) {
-        System.out.println("Valid logic formula? " + isBalancedExpression("((p -> q) && [r || s])"));
-        System.out.println("Valid logic formula? " + isBalancedExpression("((p -> q] && r)"));
+        MyBinarySearchTree<Integer> balancedBst = new MyBinarySearchTree<>();
+        int[] values = {50, 30, 70, 20, 40, 60, 80};
+        for (int v : values) {
+            balancedBst.insert(v);
+        }
+        System.out.println("In-Order (Sorted): " + balancedBst.inOrderTraversal());
+        System.out.println("Balanced Tree Height (7 nodes): " + balancedBst.height());
+        System.out.println("Contains 40? " + balancedBst.contains(40));
 
-        MyQueue<String> routerBuffer = new MyQueue<>();
-        routerBuffer.enqueue("TCP-SYN");
-        routerBuffer.enqueue("TCP-ACK");
-        routerBuffer.enqueue("HTTP-GET");
-        System.out.println("\nProcessing packet: " + routerBuffer.dequeue());
-        System.out.println("Remaining buffer: " + routerBuffer);
+        balancedBst.remove(50);
+        System.out.println("After removing root (50): " + balancedBst.inOrderTraversal());
+        MyBinarySearchTree<Integer> skewedBst = new MyBinarySearchTree<>();
+        for (int i = 1; i <= 7; i++) {
+            skewedBst.insert(i * 10);
+        }
+        System.out.println("Skewed Tree Height (7 nodes): " + skewedBst.height());
     }
 }
