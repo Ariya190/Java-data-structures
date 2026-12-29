@@ -1,36 +1,22 @@
 public class Main {
     public static void main(String[] args) {
-        System.out.println("=== 1. Testing MyHashTable (Network Routing Table) ===");
-        MyHashTable<String, String> routingTable = new MyHashTable<>();
-        for (int i = 1; i <= 15; i++) {
-            routingTable.put("192.168.1." + i, "Gateway-Interface-" + (i % 4));
-        }
+        MyGraph<String> network = new MyGraph<>(false);
 
-        System.out.println("Size: " + routingTable.size() + " | Capacity after auto-rehash: " + routingTable.capacity());
-        System.out.printf("Load Factor: %.2f%n", routingTable.loadFactor());
-        System.out.println("Route for 192.168.1.10 -> " + routingTable.get("192.168.1.10"));
+        network.addEdge("Tehran-Core", "Istanbul-Edge", 25.0);
+        network.addEdge("Tehran-Core", "Frankfurt-Hub", 95.0);
+        network.addEdge("Istanbul-Edge", "Vienna-Node", 28.0);
+        network.addEdge("Istanbul-Edge", "Frankfurt-Hub", 50.0);
+        network.addEdge("Vienna-Node", "Frankfurt-Hub", 15.0);
+        network.addEdge("Frankfurt-Hub", "Beijing-Gateway", 110.0);
+        network.addEdge("Vienna-Node", "Beijing-Gateway", 140.0);
 
-        routingTable.remove("192.168.1.10");
-        System.out.println("After removal, contains 192.168.1.10? " + routingTable.containsKey("192.168.1.10"));
-        System.out.println("\n=== 2. Testing BloomFilter (Malicious IP Firewall) ===");
-        BloomFilter<String> firewallFilter = new BloomFilter<>(1000, 0.01);
-        System.out.println("Allocated Memory: " + firewallFilter.getBitArraySize() + " bits ("
-                + (firewallFilter.getBitArraySize() / 8) + " bytes) | Hash Functions (k): "
-                + firewallFilter.getNumHashFunctions());
+        System.out.println("=== 1. Network Topology Traversals ===");
+        System.out.println("BFS from Tehran-Core: " + network.bfs("Tehran-Core"));
+        System.out.println("DFS from Tehran-Core: " + network.dfs("Tehran-Core"));
 
-        for (int i = 0; i < 1000; i++) {
-            firewallFilter.add("10.0.0." + i);
-        }
-        System.out.println("Is blocked IP 10.0.0.42 detected? " + firewallFilter.mightContain("10.0.0.42"));
-        int falsePositives = 0;
-        int testQueries = 10000;
-        for (int i = 0; i < testQueries; i++) {
-            if (firewallFilter.mightContain("172.16.0." + i)) {
-                falsePositives++;
-            }
-        }
-        System.out.printf("Empirical False Positive Rate: %.2f%% (Theoretical: %.2f%%)%n",
-                (falsePositives * 100.0) / testQueries,
-                firewallFilter.estimatedFalsePositiveRate() * 100.0);
+        System.out.println("\n=== 2. Dijkstra Minimum-Latency Routing ===");
+        MyGraph.ShortestPathResult<String> route = network.dijkstra("Tehran-Core", "Beijing-Gateway");
+        System.out.println("Optimal Path: " + route.path);
+        System.out.printf("Total End-to-End Latency: %.1f ms%n", route.totalLatency);
     }
 }

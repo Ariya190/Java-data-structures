@@ -18,7 +18,7 @@ public class MyStack<T> {
         if (isEmpty()) {
             throw new EmptyStackException();
         }
-        return list.get(list.size() - 1);
+        return list.remove(list.size() - 1);
     }
     public int size() {
         return list.size();
